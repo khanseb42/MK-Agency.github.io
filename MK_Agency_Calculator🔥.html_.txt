@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MK Agency Calculator</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #08121a;
+      --bg2: #12232b;
+      --card: rgba(255,255,255,0.06);
+      --accent: #ffd24d;
+      --accent-2: #00e686;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:'Poppins',system-ui,Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:480px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:16px;
+    }
+    .title{
+      display:inline-block;
+      background:linear-gradient(90deg,var(--accent),#ff9f1c);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight:700;
+      font-size:24px;
+      letter-spacing:0.4px;
+    }
+    .subtitle{
+      color:rgba(255,255,255,0.7);
+      font-size:13px;
+      margin-top:6px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:18px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.4);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:12px;
+    }
+
+    label.service{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      width:100%;
+      cursor:pointer;
+    }
+
+    label.service input[type="checkbox"]{
+      width:20px;
+      height:20px;
+      accent-color: var(--accent);
+    }
+
+    .field{
+      width:100%;
+      margin-top:8px;
+    }
+
+    input[type="number"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:none;
+      outline:none;
+      font-size:15px;
+      background:var(--glass);
+      color:#fff;
+    }
+
+    .mini {
+      font-size:12px;
+      color:rgba(255,255,255,0.65);
+      margin-top:6px;
+    }
+
+    .price-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:14px;
+      padding-top:12px;
+      border-top:1px dashed rgba(255,255,255,0.04);
+    }
+
+    .total{
+      font-weight:700;
+      font-size:18px;
+      color:var(--accent-2);
+    }
+
+    .btns{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .btn{
+      flex:1;
+      padding:12px;
+      border-radius:10px;
+      text-align:center;
+      font-weight:600;
+      text-decoration:none;
+    }
+
+    .btn-order{
+      background:linear-gradient(90deg,#25D366,#1fae56);
+      color:#fff;
+      border:none;
+    }
+
+    .btn-calc{
+      background:rgba(255,255,255,0.06);
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .note{
+      margin-top:12px;
+      font-size:12px;
+      color:rgba(255,255,255,0.7);
+    }
+
+    /* responsive */
+    @media (max-width:420px){
+      .title{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="title">MK Agency Calculator</div>
+      <div class="subtitle">Select services — minimum values shown. Price updates live.</div>
+    </header>
+
+    <div class="card">
+      <!-- Views -->
+      <label class="service">
+        <input type="checkbox" id="chkViews">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:600">Views</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.65)">₹20 per 1000</div>
+          </div>
+
+          <div class="field">
+            <input type="number" id="inpViews" min="1000" step="1000" value="1000" disabled>
+            <div class="mini">Minimum 1000</div>
+          </div>
+        </div>
+      </label>
+
+      <!-- Likes -->
+      <label class="service">
+        <input type="checkbox" id="chkLikes">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:600">Likes</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.65)">₹50 per 500</div>
+          </div>
+
+          <div class="field">
+            <input type="number" id="inpLikes" min="500" step="500" value="500" disabled>
+            <div class="mini">Minimum 500</div>
+          </div>
+        </div>
+      </label>
+
+      <!-- Followers -->
+      <label class="service">
+        <input type="checkbox" id="chkFollowers">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:600">Followers</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.65)">₹150 per 500</div>
+          </div>
+
+          <div class="field">
+            <input type="number" id="inpFollowers" min="500" step="500" value="500" disabled>
+            <div class="mini">Minimum 500</div>
+          </div>
+        </div>
+      </label>
+
+      <!-- price breakdown -->
+      <div class="price-row">
+        <div style="font-size:14px;color:rgba(255,255,255,0.8)">Subtotal</div>
+        <div id="subtotal" style="font-weight:600">₹0</div>
+      </div>
+
+      <div class="price-row">
+        <div style="font-size:14px;color:rgba(255,255,255,0.8)">Service Fee (fixed)</div>
+        <div id="serviceFee">₹0</div>
+      </div>
+
+      <div class="price-row" style="border-top:1px solid rgba(255,255,255,0.03); margin-top:8px;">
+        <div style="font-size:15px;color:rgba(255,255,255,0.9)">Total</div>
+        <div class="total" id="totalPrice">₹0</div>
+      </div>
+
+      <div class="btns">
+        <button class="btn btn-calc" id="btnCalc">Calculate</button>
+        <a id="waLink" class="btn btn-order" href="#" target="_blank">Order on WhatsApp</a>
+      </div>
+
+      <div class="note">Demo Pack available — 5K views for ₹50 (select Views = 5000).</div>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const chkViews = document.getElementById('chkViews');
+    const chkLikes = document.getElementById('chkLikes');
+    const chkFollowers = document.getElementById('chkFollowers');
+
+    const inpViews = document.getElementById('inpViews');
+    const inpLikes = document.getElementById('inpLikes');
+    const inpFollowers = document.getElementById('inpFollowers');
+
+    const subtotalEl = document.getElementById('subtotal');
+    const totalEl = document.getElementById('totalPrice');
+    const serviceFeeEl = document.getElementById('serviceFee');
+    const waLink = document.getElementById('waLink');
+    const btnCalc = document.getElementById('btnCalc');
+
+    // Pricing rules
+    const PRICE_PER_1000_VIEWS = 20;      // ₹20 per 1000
+    const PRICE_PER_500_LIKES = 50;      // ₹50 per 500
+    const PRICE_PER_500_FOLLOWERS = 150; // ₹150 per 500
+    const FIXED_SERVICE_FEE = 0;         // change if needed
+
+    // WhatsApp number (country code +92, remove leading 0)
+    const WA_NUMBER = '923417277400';
+
+    // Utility to ensure multiples of step/min
+    function normalizeValue(val, min, step){
+      let n = Number(val) || 0;
+      if(n < min) n = min;
+      // round down to nearest step multiple
+      let remainder = (n - min) % step;
+      if(remainder !== 0){
+        n = n - remainder;
+      }
+      if(n < min) n = min;
+      return n;
+    }
+
+    // Toggle inputs
+    chkViews.addEventListener('change', () => {
+      inpViews.disabled = !chkViews.checked;
+      if(!chkViews.checked) inpViews.value = inpViews.min;
+      calculate();
+    });
+    chkLikes.addEventListener('change', () => {
+      inpLikes.disabled = !chkLikes.checked;
+      if(!chkLikes.checked) inpLikes.value = inpLikes.min;
+      calculate();
+    });
+    chkFollowers.addEventListener('change', () => {
+      inpFollowers.disabled = !chkFollowers.checked;
+      if(!chkFollowers.checked) inpFollowers.value = inpFollowers.min;
+      calculate();
+    });
+
+    // Live updates
+    [inpViews, inpLikes, inpFollowers].forEach(i => i.addEventListener('input', calculate));
+    btnCalc.addEventListener('click', calculate);
+
+    function calculate(){
+      let views = chkViews.checked ? Number(inpViews.value || inpViews.min) : 0;
+      let likes = chkLikes.checked ? Number(inpLikes.value || inpLikes.min) : 0;
+      let followers = chkFollowers.checked ? Number(inpFollowers.value || inpFollowers.min) : 0;
+
+      // normalize to steps
+      views = chkViews.checked ? normalizeValue(views, Number(inpViews.min), Number(inpViews.step)) : 0;
+      likes = chkLikes.checked ? normalizeValue(likes, Number(inpLikes.min), Number(inpLikes.step)) : 0;
+      followers = chkFollowers.checked ? normalizeValue(followers, Number(inpFollowers.min), Number(inpFollowers.step)) : 0;
+
+      // Subtotals
+      let viewsPrice = (views / 1000) * PRICE_PER_1000_VIEWS;
+      let likesPrice = (likes / 500) * PRICE_PER_500_LIKES;
+      let followersPrice = (followers / 500) * PRICE_PER_500_FOLLOWERS;
+
+      let subtotal = viewsPrice + likesPrice + followersPrice;
+      let total = subtotal + FIXED_SERVICE_FEE;
+
+      // Update UI
+      subtotalEl.innerText = `₹${subtotal}`;
+      serviceFeeEl.innerText = `₹${FIXED_SERVICE_FEE}`;
+      totalEl.innerText = `₹${total}`;
+
+      // Prepare WhatsApp message
+      let msgParts = [];
+      if(chkViews.checked) msgParts.push(`Views: ${views}`);
+      if(chkLikes.checked) msgParts.push(`Likes: ${likes}`);
+      if(chkFollowers.checked) msgParts.push(`Followers: ${followers}`);
+
+      if(msgParts.length === 0){
+        waLink.href = '#';
+        waLink.innerText = 'Select a service';
+        waLink.style.opacity = '0.6';
+        waLink.style.pointerEvents = 'none';
+      } else {
+        const message = `Hello MK Agency,%0AI want to order:%0A${msgParts.join('%0A')}%0ATotal Price: Rs ${total}%0AClient: (your name)`;
+        waLink.href = `https://wa.me/${WA_NUMBER}?text=${message}`;
+        waLink.innerText = 'Order on WhatsApp';
+        waLink.style.opacity = '1';
+        waLink.style.pointerEvents = 'auto';
+      }
+    }
+
+    // initial calculate (show defaults)
+    calculate();
+  </script>
+</body>
+</html>
